@@ -66,29 +66,20 @@ function Game(props) {
 			</div>
 			{start && (
 				<div className="game">
-					{!hit && (
-						<img
-							src={hammerImg}
-							alt="Hammer image"
-							width="50"
-							margin="50px"
-						></img>
-					)}
-					{hit && (
-						<img
-							src={hammerHitImg}
-							alt="Hammer hit image"
-							width="50"
-							margin="100px"
-						></img>
-					)}
+					<div className="hammer-container">
+					<img
+						src={hit ? hammerHitImg : hammerImg}
+						alt="Hammer"
+						width="50"
+					/>
+					</div>
 					<div className="pop">
 						{!pop && (
 							<img
 								src={grndHole}
 								alt="Empty Hole"
 								width="50"
-								margin="50px"
+								style={{ marginTop: "10px" }}
 							></img>
 						)}
 						{pop && (
