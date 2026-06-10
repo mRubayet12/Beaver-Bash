@@ -42,13 +42,19 @@ function Game(props) {
 	}, [pop]);
 
 	useEffect(() => {
-		setTimeout(() => {
+		const randomPopDelay = Math.random() * 1000 + 500;
+		//const randomStayPopDelay = Math.random() * 400;
+
+		const showTimeout = setTimeout(() => {
 			setPop(true);
-			setDep(!dep);
-		}, 1000);
-		setTimeout(() => {
-			setPop(false);
-		}, 400);
+
+			setTimeout(() => {
+				setPop(false);
+				setDep(prev => !prev);
+			}, 300);
+		}, randomPopDelay);
+
+		return () => clearTimeout(showTimeout);
 	}, [dep]);
 
 	return (
